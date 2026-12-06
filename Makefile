@@ -13,14 +13,14 @@ test:
 vet:
 	go vet ./...
 
-# checksum prints the sha256 to paste into a rollout's featureFlags.sha256.
+# checksum prints the sha256 for the reviewed provider registration.
 checksum: build
 	shasum -a 256 bin/$(BIN)
 
-# dist builds release archives for the supported platforms with checksums.
+# dist builds release binaries for the supported platforms with checksums.
 dist:
 	rm -rf dist && mkdir -p dist
-	@for pair in linux/amd64 linux/arm64 darwin/arm64; do \
+	@set -e; for pair in linux/amd64 linux/arm64 darwin/arm64; do \
 		os=$${pair%/*}; arch=$${pair#*/}; \
 		echo "building $$os/$$arch"; \
 		GOOS=$$os GOARCH=$$arch go build -ldflags "$(LDFLAGS)" -o dist/$(BIN)_$(VERSION)_$${os}_$${arch} ./cmd/$(BIN); \
