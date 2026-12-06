@@ -2,7 +2,7 @@ module github.com/klarlabs-studio/rollops-plugin-openfeature
 
 go 1.26.6
 
-toolchain go1.26.7
+toolchain go1.26.11
 
 require (
 	go.klarlabs.de/rollops v0.34.16-0.20261206005536-6f04690cd0b2
