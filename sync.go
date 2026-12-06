@@ -32,8 +32,15 @@ func (s *Store) syncFlags(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "invalid environment", http.StatusBadRequest)
 		return
 	}
-	rows, err := s.db.QueryContext(r.Context(), `
-        SELECT flag, percentage, disabled FROM flags WHERE environment = ?`, environment)
+	// Prepare the fixed query before binding any request data.
+	statement, err := s.db.PrepareContext(r.Context(), `
+        SELECT flag, percentage, disabled FROM flags WHERE environment = ?`)
+	if err != nil {
+		http.Error(w, "flag store unavailable", http.StatusServiceUnavailable)
+		return
+	}
+	defer func() { _ = statement.Close() }()
+	rows, err := statement.QueryContext(r.Context(), environment)
 	if err != nil {
 		http.Error(w, "flag store unavailable", http.StatusServiceUnavailable)
 		return

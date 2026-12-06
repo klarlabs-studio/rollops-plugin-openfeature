@@ -18,9 +18,8 @@ rollops-plugin-openfeature seed --environment production --flag checkout --perce
 rollops-plugin-openfeature serve
 ```
 
-Run flagd with this server as its HTTP sync source. The sync server listens on
-loopback by default. For a remote flagd process, expose the source through an
-authenticated reverse proxy and restrict its network access.
+Use the sync URL below when flagd runs locally. For remote flagd, restrict
+access to the endpoint with a private network and an authenticating proxy.
 
 ```sh
 flagd start --uri http://127.0.0.1:8085/flags/production
